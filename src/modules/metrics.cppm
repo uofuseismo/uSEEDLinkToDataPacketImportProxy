@@ -444,11 +444,13 @@ public:
         auto latency
             = std::max(std::chrono::microseconds {0},
                        now - std::chrono::microseconds{endTimeMicroSeconds} );
+/*
 if (key == "uu_wvut_enz_01")
 {
 std::cout << key << " " << std::chrono::duration_cast<std::chrono::seconds> (latency) << std::endl;
 std::cout << std::setprecision(16) << 1.e-6*startTimeMicroSeconds << " " << endTimeMicroSeconds*1e-6 << std::endl;
 }
+*/
         incrementReceivedPacketsCounter(key);
         {
         std::lock_guard<std::mutex> lock(mMutex);
