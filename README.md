@@ -14,7 +14,7 @@ To update the proto files use
 
 # Conan
 
-    conan install . --build=missing -s build_type=Release -pr:a=Linux-x86_64-clang-21 --output-folder ./conanBuild
+    conan install . --build=missing -s build_type=Release -pr:a=Linux-x86_64-clang-21 -s:a compiler.cppstd=23 --output-folder ./conanBuild
     cmake --preset conan-release -DWITH_CONAN=ON -DBUILD_CONTAINER=ON
     cmake --build --preset conan-release
     ctest --preset conan-release

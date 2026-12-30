@@ -138,7 +138,7 @@ public:
             // Windowed std of counts
             windowedStdCountsGauge
                 = meter->CreateDoubleObservableGauge(
-                    "seismic_data.import.seedlink.client.windowed.counts.standard_deviaton",
+                    "seismic_data.import.seedlink.client.windowed.counts.standard_deviation",
                     "The windowed standard deviation of counts.",
                     "{counts}");
             windowedStdCountsGauge->AddCallback(

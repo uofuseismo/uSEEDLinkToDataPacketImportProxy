@@ -414,9 +414,8 @@ public:
         // I really don't need an absurd amount of resolution and would
         // rather be resistant to overflow so microseconds are fine.
         namespace gutil = google::protobuf::util;
-        auto startTime = packet.start_time();
         auto startTimeMicroSeconds
-            = gutil::TimeUtil::TimestampToMicroseconds(startTime);
+            = gutil::TimeUtil::TimestampToMicroseconds(packet.start_time());
         int64_t endTimeMicroSeconds
             = startTimeMicroSeconds 
             + std::max(0, (nSamples - 1))
@@ -445,6 +444,11 @@ public:
         auto latency
             = std::max(std::chrono::microseconds {0},
                        now - std::chrono::microseconds{endTimeMicroSeconds} );
+if (key == "uu_wvut_enz_01")
+{
+std::cout << key << " " << std::chrono::duration_cast<std::chrono::seconds> (latency) << std::endl;
+std::cout << std::setprecision(16) << 1.e-6*startTimeMicroSeconds << " " << endTimeMicroSeconds*1e-6 << std::endl;
+}
         incrementReceivedPacketsCounter(key);
         {
         std::lock_guard<std::mutex> lock(mMutex);
